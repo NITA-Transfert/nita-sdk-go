@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **Description** | Pointer to **string** |  | [optional] 
 **CodeAchat** | Pointer to **string** |  | [optional] 
 **RequestId** | Pointer to **string** |  | [optional] 
+**PhonePayeur** | Pointer to **string** | Numéro MyNITA qui a payé l&#39;achat. Peut différer du phoneClient envoyé à la création. Présent seulement quand l&#39;achat est payé. | [optional] 
 
 ## Methods
 
@@ -127,6 +128,31 @@ SetRequestId sets RequestId field to given value.
 `func (o *CheckAchatStatusResponseV2) HasRequestId() bool`
 
 HasRequestId returns a boolean if a field has been set.
+
+### GetPhonePayeur
+
+`func (o *CheckAchatStatusResponseV2) GetPhonePayeur() string`
+
+GetPhonePayeur returns the PhonePayeur field if non-nil, zero value otherwise.
+
+### GetPhonePayeurOk
+
+`func (o *CheckAchatStatusResponseV2) GetPhonePayeurOk() (*string, bool)`
+
+GetPhonePayeurOk returns a tuple with the PhonePayeur field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPhonePayeur
+
+`func (o *CheckAchatStatusResponseV2) SetPhonePayeur(v string)`
+
+SetPhonePayeur sets PhonePayeur field to given value.
+
+### HasPhonePayeur
+
+`func (o *CheckAchatStatusResponseV2) HasPhonePayeur() bool`
+
+HasPhonePayeur returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

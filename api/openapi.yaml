@@ -1071,6 +1071,7 @@ components:
       example:
         code: 0
         data:
+          phonePayeur: "0022790000099"
           code: code
           requestId: requestId
           codeAchat: codeAchat
@@ -1098,6 +1099,7 @@ components:
           $ref: '#/components/schemas/CheckAchatStatusResponseV2'
     CheckAchatStatusResponseV2:
       example:
+        phonePayeur: "0022790000099"
         code: code
         requestId: requestId
         codeAchat: codeAchat
@@ -1110,6 +1112,11 @@ components:
         codeAchat:
           type: string
         requestId:
+          type: string
+        phonePayeur:
+          description: Numéro MyNITA qui a payé l'achat. Peut différer du phoneClient
+            envoyé à la création. Présent seulement quand l'achat est payé.
+          example: "0022790000099"
           type: string
     PartenaireToWalletModel:
       example:

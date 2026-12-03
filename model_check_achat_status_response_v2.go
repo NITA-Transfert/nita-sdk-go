@@ -23,6 +23,8 @@ type CheckAchatStatusResponseV2 struct {
 	Description *string `json:"description,omitempty"`
 	CodeAchat *string `json:"codeAchat,omitempty"`
 	RequestId *string `json:"requestId,omitempty"`
+	// Numéro MyNITA qui a payé l'achat. Peut différer du phoneClient envoyé à la création. Présent seulement quand l'achat est payé.
+	PhonePayeur *string `json:"phonePayeur,omitempty"`
 }
 
 // NewCheckAchatStatusResponseV2 instantiates a new CheckAchatStatusResponseV2 object
@@ -170,6 +172,38 @@ func (o *CheckAchatStatusResponseV2) SetRequestId(v string) {
 	o.RequestId = &v
 }
 
+// GetPhonePayeur returns the PhonePayeur field value if set, zero value otherwise.
+func (o *CheckAchatStatusResponseV2) GetPhonePayeur() string {
+	if o == nil || IsNil(o.PhonePayeur) {
+		var ret string
+		return ret
+	}
+	return *o.PhonePayeur
+}
+
+// GetPhonePayeurOk returns a tuple with the PhonePayeur field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CheckAchatStatusResponseV2) GetPhonePayeurOk() (*string, bool) {
+	if o == nil || IsNil(o.PhonePayeur) {
+		return nil, false
+	}
+	return o.PhonePayeur, true
+}
+
+// HasPhonePayeur returns a boolean if a field has been set.
+func (o *CheckAchatStatusResponseV2) HasPhonePayeur() bool {
+	if o != nil && !IsNil(o.PhonePayeur) {
+		return true
+	}
+
+	return false
+}
+
+// SetPhonePayeur gets a reference to the given string and assigns it to the PhonePayeur field.
+func (o *CheckAchatStatusResponseV2) SetPhonePayeur(v string) {
+	o.PhonePayeur = &v
+}
+
 func (o CheckAchatStatusResponseV2) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -191,6 +225,9 @@ func (o CheckAchatStatusResponseV2) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.RequestId) {
 		toSerialize["requestId"] = o.RequestId
+	}
+	if !IsNil(o.PhonePayeur) {
+		toSerialize["phonePayeur"] = o.PhonePayeur
 	}
 	return toSerialize, nil
 }
