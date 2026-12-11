@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **UrlCallback** | Pointer to **string** |  | [optional] 
 **UrlRetour** | Pointer to **string** |  | [optional] 
 **AdresseIp** | **string** |  | 
+**NumeroModifiable** | Pointer to **bool** | false : seul phoneClient peut payer cet achat ; phoneClient doit alors porter son indicatif et correspondre à un compte MyNITA actif. | [optional] [default to true]
 
 ## Methods
 
@@ -253,6 +254,31 @@ and a boolean to check if the value has been set.
 
 SetAdresseIp sets AdresseIp field to given value.
 
+
+### GetNumeroModifiable
+
+`func (o *AchatEnLigneModel) GetNumeroModifiable() bool`
+
+GetNumeroModifiable returns the NumeroModifiable field if non-nil, zero value otherwise.
+
+### GetNumeroModifiableOk
+
+`func (o *AchatEnLigneModel) GetNumeroModifiableOk() (*bool, bool)`
+
+GetNumeroModifiableOk returns a tuple with the NumeroModifiable field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNumeroModifiable
+
+`func (o *AchatEnLigneModel) SetNumeroModifiable(v bool)`
+
+SetNumeroModifiable sets NumeroModifiable field to given value.
+
+### HasNumeroModifiable
+
+`func (o *AchatEnLigneModel) HasNumeroModifiable() bool`
+
+HasNumeroModifiable returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

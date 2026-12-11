@@ -1934,6 +1934,7 @@ components:
         - descriptionAchat
         montantTransaction: 0.8008281904610115
         motifTransaction: motifTransaction
+        numeroModifiable: true
         requestId: requestId
         phoneClient: phoneClient
         urlRetour: urlRetour
@@ -1970,6 +1971,11 @@ components:
         adresseIp:
           minLength: 1
           type: string
+        numeroModifiable:
+          default: true
+          description: "false : seul phoneClient peut payer cet achat ; phoneClient\
+            \ doit alors porter son indicatif et correspondre à un compte MyNITA actif."
+          type: boolean
       required:
       - adresseIp
       - descriptionAchat

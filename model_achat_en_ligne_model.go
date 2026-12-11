@@ -31,6 +31,8 @@ type AchatEnLigneModel struct {
 	UrlCallback *string `json:"urlCallback,omitempty"`
 	UrlRetour *string `json:"urlRetour,omitempty"`
 	AdresseIp string `json:"adresseIp"`
+	// false : seul phoneClient peut payer cet achat ; phoneClient doit alors porter son indicatif et correspondre à un compte MyNITA actif.
+	NumeroModifiable *bool `json:"numeroModifiable,omitempty"`
 }
 
 type _AchatEnLigneModel AchatEnLigneModel
@@ -47,6 +49,8 @@ func NewAchatEnLigneModel(descriptionAchat []string, montantTransaction float64,
 	this.MotifTransaction = motifTransaction
 	this.RequestId = requestId
 	this.AdresseIp = adresseIp
+	var numeroModifiable bool = true
+	this.NumeroModifiable = &numeroModifiable
 	return &this
 }
 
@@ -55,6 +59,8 @@ func NewAchatEnLigneModel(descriptionAchat []string, montantTransaction float64,
 // but it doesn't guarantee that properties required by API are set
 func NewAchatEnLigneModelWithDefaults() *AchatEnLigneModel {
 	this := AchatEnLigneModel{}
+	var numeroModifiable bool = true
+	this.NumeroModifiable = &numeroModifiable
 	return &this
 }
 
@@ -330,6 +336,38 @@ func (o *AchatEnLigneModel) SetAdresseIp(v string) {
 	o.AdresseIp = v
 }
 
+// GetNumeroModifiable returns the NumeroModifiable field value if set, zero value otherwise.
+func (o *AchatEnLigneModel) GetNumeroModifiable() bool {
+	if o == nil || IsNil(o.NumeroModifiable) {
+		var ret bool
+		return ret
+	}
+	return *o.NumeroModifiable
+}
+
+// GetNumeroModifiableOk returns a tuple with the NumeroModifiable field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AchatEnLigneModel) GetNumeroModifiableOk() (*bool, bool) {
+	if o == nil || IsNil(o.NumeroModifiable) {
+		return nil, false
+	}
+	return o.NumeroModifiable, true
+}
+
+// HasNumeroModifiable returns a boolean if a field has been set.
+func (o *AchatEnLigneModel) HasNumeroModifiable() bool {
+	if o != nil && !IsNil(o.NumeroModifiable) {
+		return true
+	}
+
+	return false
+}
+
+// SetNumeroModifiable gets a reference to the given bool and assigns it to the NumeroModifiable field.
+func (o *AchatEnLigneModel) SetNumeroModifiable(v bool) {
+	o.NumeroModifiable = &v
+}
+
 func (o AchatEnLigneModel) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -358,6 +396,9 @@ func (o AchatEnLigneModel) ToMap() (map[string]interface{}, error) {
 		toSerialize["urlRetour"] = o.UrlRetour
 	}
 	toSerialize["adresseIp"] = o.AdresseIp
+	if !IsNil(o.NumeroModifiable) {
+		toSerialize["numeroModifiable"] = o.NumeroModifiable
+	}
 	return toSerialize, nil
 }
 
